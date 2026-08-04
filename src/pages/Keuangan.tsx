@@ -107,7 +107,13 @@ const Keuangan: React.FC = () => {
     return transactions.filter(t => {
       const d = new Date(t.date);
       return d >= start && d <= end;
-    }).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    }).sort((a, b) => {
+      const dateDiff = new Date(a.date).getTime() - new Date(b.date).getTime();
+      if (dateDiff !== 0) return dateDiff;
+      const aCreated = a.created_at ? new Date(a.created_at).getTime() : 0;
+      const bCreated = b.created_at ? new Date(b.created_at).getTime() : 0;
+      return aCreated - bCreated;
+    });
   }, [transactions, startDate, endDate]);
 
   // Filtered for Bendahara
@@ -115,7 +121,13 @@ const Keuangan: React.FC = () => {
     return transactions.filter(t => {
       const d = new Date(t.date);
       return d.getMonth().toString() === filterMonth && d.getFullYear().toString() === filterYear;
-    }).sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    }).sort((a, b) => {
+      const dateDiff = new Date(a.date).getTime() - new Date(b.date).getTime();
+      if (dateDiff !== 0) return dateDiff;
+      const aCreated = a.created_at ? new Date(a.created_at).getTime() : 0;
+      const bCreated = b.created_at ? new Date(b.created_at).getTime() : 0;
+      return aCreated - bCreated;
+    });
   }, [transactions, filterMonth, filterYear]);
 
   const jamaahSaldoAwal = useMemo(() => {
