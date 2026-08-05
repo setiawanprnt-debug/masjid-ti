@@ -153,12 +153,12 @@ const Keuangan: React.FC = () => {
     <div className="kop-surat only-print">
       <img src={logoSrc} alt="Logo Masjid Tunas Ilmu" />
       <div className="kop-surat-text">
-        <h1>YAYASAN MIFTAHUL HIDAYAH</h1>
-        <h2>MASJID TUNAS ILMU</h2>
-        <p>Dusun Krajan RT.03/RW.01 Desa Buluagung, Kecamatan Siliragung</p>
-        <p>Kabupaten Banyuwangi, Telepon: 0813 3209 6116</p>
+        <h1 style={{ margin: '0 0 2px 0', lineHeight: '1.1' }}>YAYASAN MIFTAHUL HIDAYAH</h1>
+        <h2 style={{ margin: '0 0 2px 0', lineHeight: '1.1' }}>MASJID TUNAS ILMU</h2>
+        <p style={{ margin: 0, lineHeight: '1.2' }}>Dusun Krajan RT.03/RW.01 Desa Buluagung, Kecamatan Siliragung</p>
+        <p style={{ margin: 0, lineHeight: '1.2' }}>Kabupaten Banyuwangi, Telepon: 0813 3209 6116</p>
       </div>
-      <img src={logoMhSrc} alt="Logo Yayasan Miftahul Hidayah" style={{ width: '100px' }} />
+      <img src={logoMhSrc} alt="Logo Yayasan Miftahul Hidayah" style={{ width: '120px' }} />
     </div>
   );
 
@@ -309,22 +309,22 @@ const Keuangan: React.FC = () => {
               Periode: {new Date(startDate).toLocaleDateString('id-ID')} s.d {new Date(endDate).toLocaleDateString('id-ID')}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '15px', marginBottom: '30px' }}>
-              <div style={{ background: '#f4f6f8', padding: '15px', borderRadius: '8px', textAlign: 'center', border: '1px solid var(--border-color)' }}>
-                <h4 style={{ color: 'var(--text-light)', marginBottom: '5px' }}>Kas Bank</h4>
-                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>{formatRupiah(getBalance('bank', new Date(endDate)))}</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '15px', marginBottom: '30px' }}>
+              <div style={{ background: '#f4f6f8', padding: '10px', borderRadius: '8px', textAlign: 'center', border: '0.5pt solid var(--border-color)' }}>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-light)', marginBottom: '5px', fontWeight: 'bold' }}>Kas Bank</div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance('bank', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('bank', new Date(endDate)))}</div>
               </div>
-              <div style={{ background: '#f4f6f8', padding: '15px', borderRadius: '8px', textAlign: 'center', border: '1px solid var(--border-color)' }}>
-                <h4 style={{ color: 'var(--text-light)', marginBottom: '5px' }}>Kas Bendahara</h4>
-                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>{formatRupiah(getBalance('bendahara', new Date(endDate)))}</div>
+              <div style={{ background: '#f4f6f8', padding: '10px', borderRadius: '8px', textAlign: 'center', border: '0.5pt solid var(--border-color)' }}>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-light)', marginBottom: '5px', fontWeight: 'bold' }}>Kas Bendahara</div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance('bendahara', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('bendahara', new Date(endDate)))}</div>
               </div>
-              <div style={{ background: '#f4f6f8', padding: '15px', borderRadius: '8px', textAlign: 'center', border: '1px solid var(--border-color)' }}>
-                <h4 style={{ color: 'var(--text-light)', marginBottom: '5px' }}>Kas Ketua</h4>
-                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>{formatRupiah(getBalance('ketua', new Date(endDate)))}</div>
+              <div style={{ background: '#f4f6f8', padding: '10px', borderRadius: '8px', textAlign: 'center', border: '0.5pt solid var(--border-color)' }}>
+                <div style={{ fontSize: '0.9rem', color: 'var(--text-light)', marginBottom: '5px', fontWeight: 'bold' }}>Kas Ketua</div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance('ketua', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('ketua', new Date(endDate)))}</div>
               </div>
-              <div className="total-balance-box" style={{ background: 'white', color: 'var(--primary-color)', padding: '15px', borderRadius: '8px', textAlign: 'center', border: '4px solid var(--primary-color)', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}>
-                <h4 style={{ marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '1px' }}>TOTAL SALDO KAS</h4>
-                <div style={{ fontSize: '1.6rem', fontWeight: '900' }}>{formatRupiah(getBalance(undefined, new Date(endDate)))}</div>
+              <div className="total-balance-box" style={{ background: 'white', padding: '10px', borderRadius: '8px', textAlign: 'center', border: getBalance(undefined, new Date(endDate)) < 0 ? '3px double red' : '3px double var(--primary-color)' }}>
+                <div style={{ fontSize: '0.9rem', marginBottom: '5px', fontWeight: 'bold', color: getBalance(undefined, new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>Total Saldo Kas</div>
+                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance(undefined, new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance(undefined, new Date(endDate)))}</div>
               </div>
             </div>
 
@@ -350,7 +350,7 @@ const Keuangan: React.FC = () => {
                     <td style={{ padding: '12px', borderRight: '1px solid var(--border-color)' }}>-</td>
                     <td style={{ padding: '12px', textAlign: 'right', borderRight: '1px solid var(--border-color)' }}>-</td>
                     <td style={{ padding: '12px', textAlign: 'right', borderRight: '1px solid var(--border-color)' }}>-</td>
-                    <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', borderRight: '1px solid var(--border-color)' }}>{formatRupiah(jamaahSaldoAwal)}</td>
+                    <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', borderRight: '1px solid var(--border-color)', color: jamaahSaldoAwal < 0 ? 'red' : 'inherit' }}>{formatRupiah(jamaahSaldoAwal)}</td>
                     {canEditKeuangan && <td style={{ padding: '12px' }} className="no-print"></td>}
                   </tr>
                   {(() => {
@@ -374,7 +374,7 @@ const Keuangan: React.FC = () => {
                           <td style={{ padding: '12px', textAlign: 'right', color: 'var(--danger-color)', fontWeight: 'bold', borderRight: '1px solid var(--border-color)' }}>
                             {(t.type === 'out' || t.type === 'transfer') ? formatRupiah(t.amount) : '-'}
                           </td>
-                          <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', borderRight: '1px solid var(--border-color)' }}>
+                          <td style={{ padding: '12px', textAlign: 'right', fontWeight: 'bold', borderRight: '1px solid var(--border-color)', color: runningBalanceJamaah < 0 ? 'red' : 'inherit' }}>
                             {formatRupiah(runningBalanceJamaah)}
                           </td>
                           {canEditKeuangan && (
@@ -431,7 +431,7 @@ const Keuangan: React.FC = () => {
                 <tbody>
                   <tr>
                     <td style={{ padding: '10px', border: '1px solid var(--border-color)', fontWeight: 'bold' }}>Saldo Awal</td>
-                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold' }}>{formatRupiah(saldoAwalBulan)}</td>
+                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold', color: saldoAwalBulan < 0 ? 'red' : 'inherit' }}>{formatRupiah(saldoAwalBulan)}</td>
                   </tr>
                   <tr>
                     <td colSpan={2} style={{ padding: '10px', border: '1px solid var(--border-color)', fontWeight: 'bold', backgroundColor: '#fafafa' }}>Penerimaan</td>
@@ -463,7 +463,7 @@ const Keuangan: React.FC = () => {
                   
                   <tr style={{ backgroundColor: '#eef8f5' }}>
                     <td style={{ padding: '12px 10px', border: '1px solid var(--border-color)', fontWeight: 'bold', fontSize: '1.1rem' }}>Saldo Akhir</td>
-                    <td style={{ padding: '12px 10px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold', fontSize: '1.1rem' }}>{formatRupiah(saldoAkhirBulan)}</td>
+                    <td style={{ padding: '12px 10px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold', fontSize: '1.1rem', color: saldoAkhirBulan < 0 ? 'red' : 'inherit' }}>{formatRupiah(saldoAkhirBulan)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -492,7 +492,7 @@ const Keuangan: React.FC = () => {
                     <td style={{ padding: '8px', border: '1px solid var(--border-color)', fontWeight: 'bold' }}>Saldo Awal</td>
                     <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right' }}></td>
                     <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right' }}></td>
-                    <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold' }}>{formatRupiah(saldoAwalBulan)}</td>
+                    <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold', color: saldoAwalBulan < 0 ? 'red' : 'inherit' }}>{formatRupiah(saldoAwalBulan)}</td>
                   </tr>
                   {(() => {
                     let runningBalance = saldoAwalBulan;
@@ -512,7 +512,7 @@ const Keuangan: React.FC = () => {
                           </td>
                           <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right' }}>{(t.type === 'in' || t.type === 'transfer') ? formatRupiah(t.amount) : ''}</td>
                           <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right' }}>{(t.type === 'out' || t.type === 'transfer') ? formatRupiah(t.amount) : ''}</td>
-                          <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right' }}>{formatRupiah(runningBalance)}</td>
+                          <td style={{ padding: '8px', border: '1px solid var(--border-color)', textAlign: 'right', color: runningBalance < 0 ? 'red' : 'inherit' }}>{formatRupiah(runningBalance)}</td>
                         </tr>
                       );
                     });
@@ -540,19 +540,19 @@ const Keuangan: React.FC = () => {
                 <tbody>
                   <tr>
                     <td style={{ padding: '10px', border: '1px solid var(--border-color)' }}>Kas Bank</td>
-                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right' }}>{formatRupiah(getBalance('bank', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
+                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', color: getBalance('bank', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)) < 0 ? 'red' : 'inherit' }}>{formatRupiah(getBalance('bank', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
                   </tr>
                   <tr>
                     <td style={{ padding: '10px', border: '1px solid var(--border-color)' }}>Kas Bendahara</td>
-                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right' }}>{formatRupiah(getBalance('bendahara', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
+                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', color: getBalance('bendahara', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)) < 0 ? 'red' : 'inherit' }}>{formatRupiah(getBalance('bendahara', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
                   </tr>
                   <tr>
                     <td style={{ padding: '10px', border: '1px solid var(--border-color)' }}>Kas Operasional Ketua</td>
-                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right' }}>{formatRupiah(getBalance('ketua', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
+                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', color: getBalance('ketua', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)) < 0 ? 'red' : 'inherit' }}>{formatRupiah(getBalance('ketua', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
                   </tr>
                   <tr style={{ backgroundColor: '#eef8f5' }}>
                     <td style={{ padding: '10px', border: '1px solid var(--border-color)', fontWeight: 'bold' }}>Total Saldo Kas</td>
-                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold' }}>{formatRupiah(getBalance(undefined, new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
+                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', fontWeight: 'bold', color: getBalance(undefined, new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)) < 0 ? 'red' : 'inherit' }}>{formatRupiah(getBalance(undefined, new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
                   </tr>
                 </tbody>
               </table>
@@ -648,7 +648,7 @@ const Keuangan: React.FC = () => {
             align-items: center;
             justify-content: space-between;
             border-bottom: 3px solid black;
-            padding-bottom: 15px;
+            padding-bottom: 5px;
             margin-bottom: 25px;
           }
           
@@ -682,8 +682,6 @@ const Keuangan: React.FC = () => {
 
           .total-balance-box {
             background-color: white !important;
-            color: #0b7c5e !important;
-            border: 4px solid #0b7c5e !important;
             -webkit-print-color-adjust: exact;
             print-color-adjust: exact;
           }
