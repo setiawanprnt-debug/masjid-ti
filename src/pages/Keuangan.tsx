@@ -616,7 +616,7 @@ const Keuangan: React.FC = () => {
         @media print {
           @page {
             size: A4 portrait;
-            margin: 15mm;
+            margin: 10mm; 15mm; 15mm;15mm;
           }
           
           body * { visibility: hidden; }
@@ -677,7 +677,7 @@ const Keuangan: React.FC = () => {
           
           .kop-surat-text p {
             margin: 0;
-            font-size: 14px;
+            font-size: 13px;
           }
 
           .total-balance-box {
