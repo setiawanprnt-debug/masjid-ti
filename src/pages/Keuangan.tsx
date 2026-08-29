@@ -282,7 +282,7 @@ const Keuangan: React.FC = () => {
       </div>
 
       <div className="card print-area" style={{ padding: '20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+        <div className="report-actions no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <h2 className="no-print" style={{ color: 'var(--primary-color)' }}>
             {activeTab === 'jamaah' ? 'Laporan Keuangan Masjid (Jamaah)' : 'Laporan Keuangan Masjid (Bendahara)'}
           </h2>
@@ -616,12 +616,13 @@ const Keuangan: React.FC = () => {
         @media print {
           @page {
             size: A4 portrait;
-            margin: 10mm; 15mm; 15mm;15mm;
+            margin: 5mm 15mm 15mm 15mm;
           }
           
-          body * { visibility: hidden; }
-          .print-area, .print-area * { visibility: visible; }
-          .print-area { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; padding: 0; }
+          header, nav, footer { display: none !important; }
+          main.container { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+          .keuangan-page > :not(.print-area) { display: none !important; }
+          .print-area { position: static; width: auto; margin: 0; box-shadow: none; padding: 0; }
           .no-print { display: none !important; }
           .only-print { display: block; }
           
