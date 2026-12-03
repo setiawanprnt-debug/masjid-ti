@@ -308,17 +308,17 @@ const Keuangan: React.FC = () => {
             </p>
 
             <div className="balance-cards-grid" style={{ marginBottom: '30px' }}>
-              <div style={{ background: '#f4f6f8', padding: '10px', borderRadius: '8px', textAlign: 'center', border: '0.5pt solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.9rem', color: 'var(--text-light)', marginBottom: '5px', fontWeight: 'bold' }}>Kas Bendahara</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance('bendahara', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('bendahara', new Date(endDate)))}</div>
+              <div className="balance-card" style={{ background: '#f4f6f8', border: '0.5pt solid var(--border-color)' }}>
+                <div className="balance-card-label" style={{ color: 'var(--text-light)' }}>Kas Bendahara</div>
+                <div className="balance-card-value" style={{ color: getBalance('bendahara', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('bendahara', new Date(endDate)))}</div>
               </div>
-              <div style={{ background: '#f4f6f8', padding: '10px', borderRadius: '8px', textAlign: 'center', border: '0.5pt solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.9rem', color: 'var(--text-light)', marginBottom: '5px', fontWeight: 'bold' }}>Kas Ketua</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance('ketua', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('ketua', new Date(endDate)))}</div>
+              <div className="balance-card" style={{ background: '#f4f6f8', border: '0.5pt solid var(--border-color)' }}>
+                <div className="balance-card-label" style={{ color: 'var(--text-light)' }}>Kas Ketua</div>
+                <div className="balance-card-value" style={{ color: getBalance('ketua', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('ketua', new Date(endDate)))}</div>
               </div>
-              <div className="total-balance-box" style={{ background: 'white', padding: '10px', borderRadius: '8px', textAlign: 'center', border: getBalance(undefined, new Date(endDate)) < 0 ? '3px double red' : '3px double var(--primary-color)' }}>
-                <div style={{ fontSize: '0.9rem', marginBottom: '5px', fontWeight: 'bold', color: getBalance(undefined, new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>Total Saldo Kas</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance(undefined, new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance(undefined, new Date(endDate)))}</div>
+              <div className="balance-card total-balance-box" style={{ background: 'white', border: getBalance(undefined, new Date(endDate)) < 0 ? '3px double red' : '3px double var(--primary-color)' }}>
+                <div className="balance-card-label" style={{ color: getBalance(undefined, new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>Total Saldo Kas</div>
+                <div className="balance-card-value" style={{ color: getBalance(undefined, new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance(undefined, new Date(endDate)))}</div>
               </div>
             </div>
 
@@ -609,7 +609,24 @@ const Keuangan: React.FC = () => {
           gap: 15px;
         }
 
-        @media (max-width: 768px) {
+        .balance-card {
+          padding: 10px;
+          border-radius: 8px;
+          text-align: center;
+        }
+
+        .balance-card-label {
+          font-size: 0.9rem;
+          margin-bottom: 5px;
+          font-weight: bold;
+        }
+
+        .balance-card-value {
+          font-size: 1.2rem;
+          font-weight: bold;
+        }
+
+        @media screen and (max-width: 768px) {
           .keuangan-form,
           .balance-cards-grid {
             grid-template-columns: 1fr;
@@ -696,6 +713,27 @@ const Keuangan: React.FC = () => {
           .kop-surat-text p {
             margin: 0;
             font-size: 13px;
+          }
+
+          .balance-cards-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 10px !important;
+            margin-bottom: 15px !important;
+          }
+
+          .balance-card {
+            padding: 6px 8px !important;
+            border-radius: 6px !important;
+          }
+
+          .balance-card-label {
+            font-size: 0.72rem !important;
+            margin-bottom: 2px !important;
+          }
+
+          .balance-card-value {
+            font-size: 0.9rem !important;
           }
 
           .total-balance-box {
