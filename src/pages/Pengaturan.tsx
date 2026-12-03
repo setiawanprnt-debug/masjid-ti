@@ -136,7 +136,7 @@ const Pengaturan: React.FC = () => {
 
   return (
     <div className="pengaturan-page">
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+      <div className="responsive-grid-2">
         
         {/* Form Tambah User */}
         <div className="card" style={{ height: 'fit-content' }}>

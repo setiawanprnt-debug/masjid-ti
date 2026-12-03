@@ -39,6 +39,10 @@
   gap: 20px;
 }
 
+.home-grid > * {
+  min-width: 0;
+}
+
 .finance-widget h3 {
   color: var(--text-light);
   font-size: 1rem;
@@ -49,6 +53,15 @@
   font-weight: bold;
   color: var(--primary-color);
   margin: 10px 0;
+  word-break: break-word;
+}
+
+.balance-amount.positive {
+  color: var(--primary-color);
+}
+
+.balance-amount.negative {
+  color: var(--danger-color);
 }
 
 .transaction-list {
@@ -60,6 +73,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   padding: 12px 0;
   border-bottom: 1px solid var(--border-color);
 }
@@ -118,5 +132,14 @@
   
   .hero-subtitle {
     font-size: 1.2rem;
+  }
+
+  .balance-amount {
+    font-size: 1.75rem;
+  }
+
+  .transaction-amount {
+    font-size: 0.9rem;
+    flex-shrink: 0;
   }
 }

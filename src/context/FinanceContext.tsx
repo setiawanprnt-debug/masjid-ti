@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { supabase } from '../lib/supabase';
 
-export type AccountType = 'bank' | 'bendahara' | 'ketua';
+export type AccountType = 'bendahara' | 'ketua';
 
 export interface Transaction {
   id: string;

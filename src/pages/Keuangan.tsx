@@ -13,8 +13,8 @@ const Keuangan: React.FC = () => {
   const [desc, setDesc] = useState('');
   const [amount, setAmount] = useState('');
   const [type, setType] = useState<'in' | 'out' | 'transfer'>('in');
-  const [account, setAccount] = useState<AccountType>('bank');
-  const [toAccount, setToAccount] = useState<AccountType>('bendahara');
+  const [account, setAccount] = useState<AccountType>('bendahara');
+  const [toAccount, setToAccount] = useState<AccountType>('ketua');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [transactionDate, setTransactionDate] = useState(new Date().toISOString().split('T')[0]);
   
@@ -189,7 +189,7 @@ const Keuangan: React.FC = () => {
         <h2 style={{ color: 'var(--primary-color)', marginBottom: '20px' }}>
           {editingId ? 'Edit Transaksi' : 'Input Transaksi Baru'}
         </h2>
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '15px' }}>
+        <form onSubmit={handleSubmit} className="keuangan-form">
           <div>
             <label style={{ display: 'block', marginBottom: '5px' }}>Tanggal Transaksi</label>
             <input 
@@ -211,7 +211,6 @@ const Keuangan: React.FC = () => {
           <div>
             <label style={{ display: 'block', marginBottom: '5px' }}>{type === 'transfer' ? 'Dari Kas' : 'Pos Kas'}</label>
             <select value={account} onChange={(e) => setAccount(e.target.value as any)} style={{ width: '100%', padding: '8px', border: '1px solid var(--border-color)', borderRadius: '4px' }}>
-              <option value="bank">Kas di Bank</option>
               <option value="bendahara">Kas di Bendahara</option>
               <option value="ketua">Kas di Ketua</option>
             </select>
@@ -221,7 +220,6 @@ const Keuangan: React.FC = () => {
             <div>
               <label style={{ display: 'block', marginBottom: '5px' }}>Ke Kas</label>
               <select value={toAccount} onChange={(e) => setToAccount(e.target.value as any)} style={{ width: '100%', padding: '8px', border: '1px solid var(--border-color)', borderRadius: '4px' }}>
-                <option value="bank">Kas di Bank</option>
                 <option value="bendahara">Kas di Bendahara</option>
                 <option value="ketua">Kas di Ketua</option>
               </select>
@@ -263,7 +261,7 @@ const Keuangan: React.FC = () => {
       )}
 
       <div className="card no-print" style={{ marginBottom: '20px' }}>
-        <div style={{ display: 'flex', gap: '10px', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px' }}>
           <button 
             className={`btn ${activeTab === 'jamaah' ? 'btn-primary' : ''}`} 
             onClick={() => setActiveTab('jamaah')}
@@ -282,7 +280,7 @@ const Keuangan: React.FC = () => {
       </div>
 
       <div className="card print-area" style={{ padding: '20px' }}>
-        <div className="report-actions no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+        <div className="report-actions no-print" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
           <h2 className="no-print" style={{ color: 'var(--primary-color)' }}>
             {activeTab === 'jamaah' ? 'Laporan Keuangan Masjid (Jamaah)' : 'Laporan Keuangan Masjid (Bendahara)'}
           </h2>
@@ -294,7 +292,7 @@ const Keuangan: React.FC = () => {
             <KopSurat />
             <h3 className="only-print" style={{ textAlign: 'center', marginBottom: '15px', color: 'var(--primary-color)' }}>Laporan Keuangan Masjid</h3>
 
-            <div style={{ display: 'flex', gap: '20px', marginBottom: '20px' }} className="no-print">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '15px', marginBottom: '20px' }} className="no-print">
               <div>
                 <label style={{ marginRight: '10px', fontWeight: 'bold' }}>Mulai Tanggal: </label>
                 <input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} style={{ padding: '6px', borderRadius: '4px' }} />
@@ -309,11 +307,7 @@ const Keuangan: React.FC = () => {
               Periode: {new Date(startDate).toLocaleDateString('id-ID')} s.d {new Date(endDate).toLocaleDateString('id-ID')}
             </p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '15px', marginBottom: '30px' }}>
-              <div style={{ background: '#f4f6f8', padding: '10px', borderRadius: '8px', textAlign: 'center', border: '0.5pt solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.9rem', color: 'var(--text-light)', marginBottom: '5px', fontWeight: 'bold' }}>Kas Bank</div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance('bank', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('bank', new Date(endDate)))}</div>
-              </div>
+            <div className="balance-cards-grid" style={{ marginBottom: '30px' }}>
               <div style={{ background: '#f4f6f8', padding: '10px', borderRadius: '8px', textAlign: 'center', border: '0.5pt solid var(--border-color)' }}>
                 <div style={{ fontSize: '0.9rem', color: 'var(--text-light)', marginBottom: '5px', fontWeight: 'bold' }}>Kas Bendahara</div>
                 <div style={{ fontSize: '1.2rem', fontWeight: 'bold', color: getBalance('bendahara', new Date(endDate)) < 0 ? 'red' : 'var(--primary-color)' }}>{formatRupiah(getBalance('bendahara', new Date(endDate)))}</div>
@@ -398,7 +392,7 @@ const Keuangan: React.FC = () => {
           </>
         ) : (
           <>
-            <div style={{ display: 'flex', gap: '20px', marginBottom: '20px' }} className="no-print">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '15px', marginBottom: '20px' }} className="no-print">
               <div>
                 <label style={{ marginRight: '10px', fontWeight: 'bold' }}>Bulan: </label>
                 <select value={filterMonth} onChange={e => setFilterMonth(e.target.value)} style={{ padding: '6px', borderRadius: '4px' }}>
@@ -421,7 +415,8 @@ const Keuangan: React.FC = () => {
               <h3 style={{ textAlign: 'center', marginBottom: '5px' }}>Laporan Penerimaan dan Pengeluaran Kas</h3>
               <p style={{ textAlign: 'center', marginBottom: '15px' }}>Periode {monthNames[parseInt(filterMonth)]} {filterYear}</p>
               
-              <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '30px' }}>
+              <div style={{ overflowX: 'auto', marginBottom: '30px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#f2f2f2' }}>
                     <th style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'left' }}>Uraian</th>
@@ -467,6 +462,7 @@ const Keuangan: React.FC = () => {
                   </tr>
                 </tbody>
               </table>
+              </div>
               <SignatureSection />
             </div>
 
@@ -476,7 +472,8 @@ const Keuangan: React.FC = () => {
               <h3 style={{ textAlign: 'center', marginBottom: '5px' }}>Buku Kas Umum</h3>
               <p style={{ textAlign: 'center', marginBottom: '15px' }}>Periode {monthNames[parseInt(filterMonth)]} {filterYear}</p>
               
-              <table className="striped-table responsive-table" style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '30px', fontSize: '0.9rem' }}>
+              <div style={{ overflowX: 'auto', marginBottom: '30px' }}>
+              <table className="striped-table responsive-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.9rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}>
                     <th style={{ padding: '10px', border: '1px solid #085f47', textAlign: 'center' }}>Tgl</th>
@@ -519,6 +516,7 @@ const Keuangan: React.FC = () => {
                   })()}
                 </tbody>
               </table>
+              </div>
               <SignatureSection />
             </div>
 
@@ -530,7 +528,8 @@ const Keuangan: React.FC = () => {
                 Per {new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
               </p>
               
-              <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '20px' }}>
+              <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#f2f2f2' }}>
                     <th style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'left' }}>Jenis Kas</th>
@@ -538,10 +537,6 @@ const Keuangan: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <td style={{ padding: '10px', border: '1px solid var(--border-color)' }}>Kas Bank</td>
-                    <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', color: getBalance('bank', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)) < 0 ? 'red' : 'inherit' }}>{formatRupiah(getBalance('bank', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
-                  </tr>
                   <tr>
                     <td style={{ padding: '10px', border: '1px solid var(--border-color)' }}>Kas Bendahara</td>
                     <td style={{ padding: '10px', border: '1px solid var(--border-color)', textAlign: 'right', color: getBalance('bendahara', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)) < 0 ? 'red' : 'inherit' }}>{formatRupiah(getBalance('bendahara', new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0)))}</td>
@@ -556,12 +551,14 @@ const Keuangan: React.FC = () => {
                   </tr>
                 </tbody>
               </table>
+              </div>
               
               <h3 style={{ textAlign: 'center', marginTop: '30px', marginBottom: '5px' }}>Laporan Mutasi Kas</h3>
               <p style={{ textAlign: 'center', marginBottom: '15px' }}>
                 Per {new Date(parseInt(filterYear), parseInt(filterMonth) + 1, 0).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
               </p>
               
+              <div style={{ overflowX: 'auto' }}>
               <table className="striped-table responsive-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ backgroundColor: 'var(--primary-color)', color: 'white' }}>
@@ -592,6 +589,7 @@ const Keuangan: React.FC = () => {
                   )}
                 </tbody>
               </table>
+              </div>
               <SignatureSection />
             </div>
           </>
@@ -599,6 +597,25 @@ const Keuangan: React.FC = () => {
       </div>
 
       <style>{`
+        .keuangan-form {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+
+        .balance-cards-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+          .keuangan-form,
+          .balance-cards-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
         .striped-table tbody tr:nth-child(even) {
           background-color: #f9f9f9;
         }

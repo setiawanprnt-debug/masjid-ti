@@ -17,6 +17,11 @@
   font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--bg-color);
   color: var(--text-dark);
@@ -62,6 +67,21 @@ a {
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
   padding: 20px;
   margin-bottom: 20px;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.responsive-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.responsive-grid-2 > *,
+.ql-editor {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Hide number input arrows/spinners */
@@ -121,6 +141,20 @@ img {
 
 /* Adjust size for mobile */
 @media (max-width: 768px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .card {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .responsive-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
   .kajian-page .ql-editor img, 
   .kajian-page .editable-content img,
   .kajian-page .card img,
