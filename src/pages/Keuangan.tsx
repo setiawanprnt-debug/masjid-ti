@@ -153,7 +153,7 @@ const Keuangan: React.FC = () => {
     <div className="kop-surat only-print">
       <img src={logoSrc} alt="Logo Masjid Tunas Ilmu" />
       <div className="kop-surat-text">
-        <h1 style={{ margin: '0 0 2px 0', lineHeight: '1.1' }}>YAYASAN MIFTAHUL HIDAYAH</h1>
+        <h1 style={{ margin: '0 0 2px 0', lineHeight: '1.1' }}>YAYASAN MIFTAHUL HIDAYAH BANYUWANGI</h1>
         <h2 style={{ margin: '0 0 2px 0', lineHeight: '1.1' }}>MASJID TUNAS ILMU</h2>
         <p style={{ margin: 0, lineHeight: '1.2' }}>Dusun Krajan RT.03/RW.01 Desa Buluagung, Kecamatan Siliragung</p>
         <p style={{ margin: 0, lineHeight: '1.2' }}>Kabupaten Banyuwangi, Telepon: 0813 3209 6116</p>
