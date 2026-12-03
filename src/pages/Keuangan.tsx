@@ -700,13 +700,13 @@ const Keuangan: React.FC = () => {
 
            .kop-surat-text h1 {
             margin: 0 0 5px 0;
-            font-size: 20px;
+            font-size: 15px;
             color: black !important;
           }
           
           .kop-surat-text h2 {
             margin: 0 0 5px 0;
-            font-size: 24px;
+            font-size: 20px;
             color: green  !important;
           }
           
